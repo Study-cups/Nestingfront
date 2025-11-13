@@ -48,12 +48,18 @@ const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onApplyNowClic
     onApplyNowClick();
   }
 
+  const handleNavigate = (page: Page) => {
+    setIsMenuOpen(false)
+    onNavigate(page)
+  }
+
   const navLinks = (
     <>
-      <NavLink page={Page.Home} currentPage={currentPage} onNavigate={onNavigate}>Home</NavLink>
-      <NavLink page={Page.Properties} currentPage={currentPage} onNavigate={onNavigate}>Properties</NavLink>
-      <NavLink page={Page.About} currentPage={currentPage} onNavigate={onNavigate}>About Us</NavLink>
-      <NavLink page={Page.Contact} currentPage={currentPage} onNavigate={onNavigate}>Contact</NavLink>
+      <NavLink page={Page.Home} currentPage={currentPage} onNavigate={handleNavigate}>Home</NavLink>
+      <NavLink page={Page.Properties} currentPage={currentPage} onNavigate={handleNavigate}>Properties</NavLink>
+      <NavLink page={Page.About} currentPage={currentPage} onNavigate={handleNavigate}>About Us</NavLink>
+      <NavLink page={Page.Contact} currentPage={currentPage} onNavigate={handleNavigate}>Contact</NavLink>
+      <NavLink page={Page.Admin} currentPage={currentPage} onNavigate={handleNavigate}>Admin</NavLink>
     </>
   );
 
@@ -66,7 +72,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onApplyNowClic
       >
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center">
-            <button onClick={() => onNavigate(Page.Home)} className="text-2xl font-serif font-bold text-charcoal">
+            <button onClick={() => handleNavigate(Page.Home)} className="text-2xl font-serif font-bold text-charcoal">
               Nesting Global<span className="text-champagne-gold">.</span>
             </button>
           </div>

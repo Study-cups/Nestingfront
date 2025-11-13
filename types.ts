@@ -5,6 +5,7 @@ export enum Page {
   PropertyDetail,
   About,
   Contact,
+  Admin,
 }
 
 export type PropertyType = 'Apartment' | 'Villa' | 'Penthouse' | 'Commercial' | 'Off-Plan';
@@ -45,4 +46,13 @@ export interface Testimonial {
   image: string;
   quote: string;
   rating: number;
+}
+
+export interface Inquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  created_at: string;
 }

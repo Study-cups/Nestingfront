@@ -27,10 +27,24 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('submitting');
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    // Simulate a successful response
-    setStatus('success');
+    const form = e.currentTarget
+    const name = (form.querySelector('#modal-name') as HTMLInputElement).value
+    const email = (form.querySelector('#modal-email') as HTMLInputElement).value
+    const phone = (form.querySelector('#modal-phone') as HTMLInputElement).value
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, message: 'Apply Now' })
+      })
+      if (res.ok) {
+        setStatus('success')
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   };
 
   if (!isOpen) {

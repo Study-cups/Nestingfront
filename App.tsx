@@ -7,6 +7,7 @@ import PropertiesPage from './components/pages/PropertiesPage';
 import PropertyDetailPage from './components/pages/PropertyDetailPage';
 import AboutPage from './components/pages/AboutPage';
 import ContactPage from './components/pages/ContactPage';
+import AdminPage from './components/pages/AdminPage';
 import ApplyNowModal from './components/ApplyNowModal';
 import { PROPERTIES } from './constants';
 
@@ -20,6 +21,19 @@ const App: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentPage, selectedProperty]);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await fetch('/api/properties')
+        if (res.ok) {
+          const data = await res.json()
+          setAllProperties(data)
+        }
+      } catch {}
+    }
+    load()
+  }, [])
   
   const toggleFavorite = useCallback((propertyId: string) => {
     setFavorites(prev => 
@@ -42,7 +56,7 @@ const App: React.FC = () => {
   const renderPage = () => {
     switch (currentPage) {
       case Page.Home:
-        return <HomePage onViewDetails={viewPropertyDetails} />;
+        return <HomePage properties={allProperties} onViewDetails={viewPropertyDetails} />;
       case Page.Properties:
         return <PropertiesPage 
                  properties={allProperties}
@@ -66,6 +80,8 @@ const App: React.FC = () => {
         return <AboutPage />;
       case Page.Contact:
         return <ContactPage />;
+      case Page.Admin:
+        return <AdminPage />;
       default:
         return <HomePage onViewDetails={viewPropertyDetails} />;
     }

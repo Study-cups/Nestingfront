@@ -7,10 +7,25 @@ const ContactPage: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setStatus('submitting');
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        // Simulate a successful response
-        setStatus('success');
+        const form = e.currentTarget
+        const name = (form.querySelector('#name') as HTMLInputElement).value
+        const email = (form.querySelector('#email') as HTMLInputElement).value
+        const phone = (form.querySelector('#phone') as HTMLInputElement).value
+        const message = (form.querySelector('#message') as HTMLTextAreaElement).value
+        try {
+            const res = await fetch('/api/inquiries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, phone, message })
+            })
+            if (res.ok) {
+                setStatus('success')
+            } else {
+                setStatus('error')
+            }
+        } catch {
+            setStatus('error')
+        }
     };
 
     return (

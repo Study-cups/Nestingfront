@@ -1,12 +1,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Property, Testimonial, PropertyType } from '../../types';
-import { PROPERTIES, TESTIMONIALS } from '../../constants';
+import { TESTIMONIALS } from '../../constants';
 import PropertyCard from '../PropertyCard';
 import { useOnScreen } from '../../hooks/useOnScreen';
 import { ChevronDownIcon, StarIcon, ArrowRightIcon } from '../icons';
 
 interface HomePageProps {
+  properties: Property[];
   onViewDetails: (property: Property) => void;
 }
 
@@ -37,7 +38,7 @@ const AnimatedCounter: React.FC<{ value: number }> = ({ value }) => {
   return <span ref={ref}>{count.toLocaleString()}</span>;
 };
 
-const HomePage: React.FC<HomePageProps> = ({ onViewDetails }) => {
+const HomePage: React.FC<HomePageProps> = ({ properties, onViewDetails }) => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   
   useEffect(() => {
@@ -47,7 +48,7 @@ const HomePage: React.FC<HomePageProps> = ({ onViewDetails }) => {
     return () => clearInterval(timer);
   }, []);
 
-  const featuredProperties = PROPERTIES.filter(p => p.status === 'Featured').slice(0, 3);
+  const featuredProperties = properties.filter(p => p.status === 'Featured');
   
   const categories: { name: PropertyType; icon: string }[] = [
     { name: 'Apartment', icon: '🏢' },
