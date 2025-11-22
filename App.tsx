@@ -8,15 +8,19 @@ import PropertyDetailPage from './components/pages/PropertyDetailPage';
 import AboutPage from './components/pages/AboutPage';
 import ContactPage from './components/pages/ContactPage';
 import AdminPage from './components/pages/AdminPage';
+import AdminLogin from './pages/AdminLogin';
 import ApplyNowModal from './components/ApplyNowModal';
+import { AuthProvider, useAuth } from './src/contexts/AuthContext';
 import { PROPERTIES } from './constants';
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
+  const { isAuthenticated } = useAuth();
   const [currentPage, setCurrentPage] = useState<Page>(Page.Home);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [allProperties, setAllProperties] = useState<Property[]>(PROPERTIES);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,7 +48,15 @@ const App: React.FC = () => {
   }, []);
 
   const navigateTo = (page: Page) => {
-    setCurrentPage(page);
+    if (page === Page.Admin) {
+      if (isAuthenticated) {
+        setCurrentPage(Page.Admin);
+      } else {
+        setShowAdminLogin(true);
+      }
+    } else {
+      setCurrentPage(page);
+    }
     setSelectedProperty(null);
   };
 
@@ -67,21 +79,20 @@ const App: React.FC = () => {
         if (selectedProperty) {
           return <PropertyDetailPage 
                    property={selectedProperty} 
-                   onNavigateBack={() => navigateTo(Page.Properties)}
+                   onNavigateBack={() => setCurrentPage(Page.Properties)}
                    favorites={favorites}
                    onToggleFavorite={toggleFavorite}
                    onViewSimilar={viewPropertyDetails}
                   />;
         }
-        // Fallback to properties page if no property is selected
-        navigateTo(Page.Properties); 
+        setCurrentPage(Page.Properties); 
         return null;
       case Page.About:
         return <AboutPage />;
       case Page.Contact:
         return <ContactPage />;
       case Page.Admin:
-        return <AdminPage />;
+        return isAuthenticated ? <AdminPage /> : null;
       default:
         return <HomePage onViewDetails={viewPropertyDetails} />;
     }
@@ -102,7 +113,22 @@ const App: React.FC = () => {
         isOpen={isApplyModalOpen} 
         onClose={() => setIsApplyModalOpen(false)} 
       />
+      {showAdminLogin && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <AdminLogin onClose={() => setShowAdminLogin(false)} />
+          </div>
+        </div>
+      )}
     </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 };
 

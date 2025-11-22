@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { Property, Inquiry } from '../../types'
+import { useAuth } from '../../src/contexts/AuthContext'
+
 
 const AdminPage: React.FC = () => {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('adm_token'))
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const { token, logout } = useAuth()
   const [properties, setProperties] = useState<Property[]>([])
   const [editing, setEditing] = useState<Property | null>(null)
   const [status, setStatus] = useState<'idle'|'loading'|'error'>('idle')
   const [inquiries, setInquiries] = useState<Inquiry[]>([])
+  const [saveStatus, setSaveStatus] = useState<'idle'|'saving'|'saved'|'error'>('idle')
 
   const load = async () => {
     const res = await fetch('/api/properties')
@@ -25,26 +26,25 @@ const AdminPage: React.FC = () => {
   }
   useEffect(() => { if (token) loadInquiries() }, [token])
 
-  const login = async (e: React.FormEvent) => {
-    e.preventDefault()
-    const res = await fetch('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) })
-    if (res.ok) {
-      const data = await res.json()
-      localStorage.setItem('adm_token', data.token)
-      setToken(data.token)
-    } else {
-      setStatus('error')
-    }
+  const handleLogout = () => {
+    logout()
+    window.location.reload() // Reload to reset the app state
   }
 
   const saveProperty = async (p: Property) => {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-    if (token) headers.Authorization = `Bearer ${token}`
-    const exists = properties.find(x => x.id === p.id)
-    const url = exists ? `/api/properties/${p.id}` : '/api/properties'
-    const method = exists ? 'PUT' : 'POST'
-    const res = await fetch(url, { method, headers, body: JSON.stringify(p) })
-    if (res.ok) { setEditing(null); load() } else { setStatus('error') }
+    if (!p.id) { setSaveStatus('error'); return }
+    setSaveStatus('saving')
+    try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+      if (token) headers.Authorization = `Bearer ${token}`
+      const exists = properties.find(x => x.id === p.id)
+      const url = exists ? `/api/properties/${p.id}` : '/api/properties'
+      const method = exists ? 'PUT' : 'POST'
+      const res = await fetch(url, { method, headers, body: JSON.stringify(p) })
+      if (res.ok) { setEditing(null); setSaveStatus('saved'); await load() } else { setSaveStatus('error') }
+    } catch {
+      setSaveStatus('error')
+    }
   }
 
   const removeProperty = async (id: string) => {
@@ -54,27 +54,7 @@ const AdminPage: React.FC = () => {
     if (res.ok) load()
   }
 
-  if (!token) {
-    return (
-      <div className="bg-cream pt-28 pb-24">
-        <div className="container mx-auto px-6 max-w-md">
-          <h1 className="text-4xl font-serif font-semibold text-charcoal mb-6">Admin Login</h1>
-          <form onSubmit={login} className="space-y-4 bg-white p-6 rounded-lg shadow-elegant">
-            <div>
-              <label className="text-sm font-sans font-semibold text-charcoal block mb-2">Username</label>
-              <input value={username} onChange={e=>setUsername(e.target.value)} className="w-full px-4 py-3 text-sm border border-beige-border rounded-md focus:outline-none focus:ring-2 focus:ring-champagne-gold"/>
-            </div>
-            <div>
-              <label className="text-sm font-sans font-semibold text-charcoal block mb-2">Password</label>
-              <input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full px-4 py-3 text-sm border border-beige-border rounded-md focus:outline-none focus:ring-2 focus:ring-champagne-gold"/>
-            </div>
-            <button className="w-full bg-teal-accent text-white font-sans font-semibold py-3 rounded-md">Login</button>
-            {status==='error' && <p className="text-red-600 text-sm mt-2">Login failed</p>}
-          </form>
-        </div>
-      </div>
-    )
-  }
+
 
   const [form, setForm] = useState<Property>(() => ({
     id: '', title: '', location: '', price: 0, bedrooms: 0, bathrooms: 0, area: 0, type: 'Apartment', status: 'For Sale', images: [], description: '', amenities: [], agent: { name: '', image: '' }, coordinates: { lat: 0, lng: 0 }
@@ -87,7 +67,13 @@ const AdminPage: React.FC = () => {
   return (
     <div className="bg-cream pt-28 pb-24">
       <div className="container mx-auto px-6">
-        <h1 className="text-5xl font-serif font-semibold text-charcoal mb-4">Dashboard</h1>
+        <div className="flex items-center justify-between mb-4">
+          <h1 className="text-5xl font-serif font-semibold text-charcoal">Dashboard</h1>
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 rounded bg-gray-200"
+          >Logout</button>
+        </div>
         <p className="text-warm-gray mb-8">Inquiries: {inquiries.length} • Properties: {properties.length}</p>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-12 bg-white p-6 rounded-lg shadow-elegant">
@@ -222,9 +208,11 @@ const AdminPage: React.FC = () => {
                 <input type="number" step="0.0001" placeholder="Longitude" value={form.coordinates.lng} onChange={e=>updateForm('coordinates', { ...form.coordinates, lng: Number(e.target.value) })} className="w-full px-4 py-2 border border-beige-border rounded"/>
               </div>
               <div className="flex gap-3">
-                <button onClick={()=>saveProperty(form)} className="px-4 py-2 rounded bg-teal-accent text-white">{editing ? 'Update' : 'Create'}</button>
+                <button onClick={()=>saveProperty(form)} disabled={!form.id || saveStatus==='saving'} className="px-4 py-2 rounded bg-teal-accent text-white disabled:bg-gray-300">{saveStatus==='saving' ? 'Saving...' : (editing ? 'Update' : 'Create')}</button>
                 <button onClick={()=>setEditing(null)} className="px-4 py-2 rounded bg-gray-300">Clear</button>
               </div>
+              {saveStatus==='error' && <p className="text-red-600 text-sm">Could not save. Ensure ID is unique and you are logged in.</p>}
+              {saveStatus==='saved' && <p className="text-green-600 text-sm">Saved.</p>}
             </div>
           </div>
           <div className="lg:col-span-12 bg-white p-6 rounded-lg shadow-elegant">

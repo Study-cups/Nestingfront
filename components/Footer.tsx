@@ -60,10 +60,33 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="mt-16 pt-8 border-t border-beige-border flex flex-col sm:flex-row justify-between items-center text-sm text-warm-gray">
           <p>&copy; {new Date().getFullYear()} Nesting Global. All Rights Reserved.</p>
           <div className="flex space-x-4 mt-4 sm:mt-0">
-            {/* Social media icons can be added here */}
-            <a href="#" className="hover:text-gold transition-colors">Instagram</a>
-            <a href="#" className="hover:text-gold transition-colors">LinkedIn</a>
-            <a href="#" className="hover:text-gold transition-colors">WhatsApp</a>
+            <a
+              href="https://www.instagram.com/nestingglobaloffical?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold transition-colors"
+              aria-label="Instagram"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61584016804965"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold transition-colors"
+              aria-label="Facebook"
+            >
+              Facebook
+            </a>
+            <a
+              href="https://www.linkedin.com/company/nestingglobal/?viewAsMember=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold transition-colors"
+              aria-label="LinkedIn"
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>
