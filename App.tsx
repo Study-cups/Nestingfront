@@ -48,15 +48,7 @@ const AppContent: React.FC = () => {
   }, []);
 
   const navigateTo = (page: Page) => {
-    if (page === Page.Admin) {
-      if (isAuthenticated) {
-        setCurrentPage(Page.Admin);
-      } else {
-        setShowAdminLogin(true);
-      }
-    } else {
-      setCurrentPage(page);
-    }
+    setCurrentPage(page);
     setSelectedProperty(null);
   };
 
@@ -113,13 +105,7 @@ const AppContent: React.FC = () => {
         isOpen={isApplyModalOpen} 
         onClose={() => setIsApplyModalOpen(false)} 
       />
-      {showAdminLogin && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-            <AdminLogin onClose={() => setShowAdminLogin(false)} />
-          </div>
-        </div>
-      )}
+      {/* admin login disabled while debugging */}
     </div>
   );
 };

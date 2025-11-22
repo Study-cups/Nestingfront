@@ -59,7 +59,6 @@ const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onApplyNowClic
       <NavLink page={Page.Properties} currentPage={currentPage} onNavigate={handleNavigate}>Properties</NavLink>
       <NavLink page={Page.About} currentPage={currentPage} onNavigate={handleNavigate}>About Us</NavLink>
       <NavLink page={Page.Contact} currentPage={currentPage} onNavigate={handleNavigate}>Contact</NavLink>
-      <NavLink page={Page.Admin} currentPage={currentPage} onNavigate={handleNavigate}>Admin</NavLink>
     </>
   );
 
