@@ -48,7 +48,9 @@ const HomePage: React.FC<HomePageProps> = ({ properties, onViewDetails }) => {
     return () => clearInterval(timer);
   }, []);
 
-  const featuredProperties = properties.filter(p => p.status === 'Featured');
+  const featuredProperties = properties.
+  filter(p => p.status === 'Featured')
+  .slice(0,3);
   
   const categories: { name: PropertyType; icon: string }[] = [
     { name: 'Apartment', icon: '🏢' },
@@ -80,7 +82,12 @@ const HomePage: React.FC<HomePageProps> = ({ properties, onViewDetails }) => {
         <p className="text-center text-warm-gray mt-4 max-w-xl mx-auto">A curated selection of our finest listings, showcasing the pinnacle of luxury and design.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {featuredProperties.map(prop => (
-            <PropertyCard key={prop.id} property={prop} onViewDetails={onViewDetails} isFavorite={false} onToggleFavorite={()=>{}} />
+            <PropertyCard 
+            key={prop.id} 
+            property={prop} 
+            onViewDetails={onViewDetails} 
+            isFavorite={false} 
+            onToggleFavorite={()=>{}} />
           ))}
         </div>
       </section>
