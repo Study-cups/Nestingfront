@@ -117,7 +117,10 @@ const HomePage: React.FC<HomePageProps> = ({ properties, onViewDetails }) => {
         <div className="h-96 lg:h-[500px] rounded-lg overflow-hidden shadow-elegant">
           <img src="/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" alt="Dubai Downtown Skyline" className="w-full h-full object-cover" />
         </div>
-      </section>
+      </section> 
+
+  
+
       
       {/* Property Categories */}
       <section className="container mx-auto px-6">

@@ -98,6 +98,39 @@ const AboutPage: React.FC = () => {
             </AnimatedSection>
           ))}
         </div>
+      </section> 
+
+       <section class="bg-[#0a0f1d] py-16 md:py-24 px-6 overflow-hidden">
+          <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-20">
+              
+              <div class="relative flex-1 group">
+                  <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#c5a059] z-0 hidden md:block transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                  
+                  <img src="https://res.cloudinary.com/alishakhan987/image/upload/v1767810433/WhatsApp_Image_2026-01-07_at_8.41.35_PM_qnhfet.jpg" 
+                       alt="John Smith - CFO" 
+                       class="relative z-10 w-full max-w-md mx-auto rounded-sm shadow-2xl  hover:grayscale-0 transition duration-500"/>
+              </div>
+      
+              <div class="flex-1 text-center md:text-left">
+                  <span class="text-[#c5a059] tracking-[0.3em] text-xs font-bold uppercase block mb-4">LEADERSHIP</span>
+                  
+                  <h1 class="text-white text-5xl md:text-7xl font-serif mb-2 leading-tight">
+                      Meet Our <span class="bg-gradient-to-r from-[#c5a059] via-[#f9e1a9] to-[#c5a059] bg-clip-text text-transparent italic">CFO</span>
+                  </h1>
+                  
+                  <h3 class="text-white text-2xl md:text-3xl font-semibold mb-1">Mirwais Omar Khil</h3>
+                  <p class="text-slate-400 italic text-lg mb-8">Chief Financial Officer</p>
+                  
+                  <p class="text-slate-300 leading-relaxed text-lg max-w-xl mb-10">
+                      With over 20 years of experience in real estate finance, our CFO ensures financial transparency, 
+                      sustainable growth, and long-term value creation for our clients and partners.
+                  </p>
+      
+                  <a href="#" class="inline-block px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest bg-gradient-to-r from-[#c5a059] via-[#f9e1a9] to-[#c5a059] text-gray-900 shadow-lg hover:shadow-[0_0_25px_rgba(197,160,89,0.5)] transition-all duration-300 transform hover:-translate-y-1 active:scale-95">
+                      Contact Us
+                  </a>
+              </div>
+          </div>
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 
-const API_BASE_URL = "https://backend-nestinggloabl.onrender.com/api/contact";
+const API_BASE_URL = "https://nestingbackend.onrender.com/api/contact";
 
 
 

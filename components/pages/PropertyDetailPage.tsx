@@ -13,7 +13,7 @@ interface PropertyDetailPageProps {
   onViewSimilar: (property: Property) => void;
 }
 
-const API_BASE_URL = "https://backend-nestinggloabl.onrender.com/api/contact";
+const API_BASE_URL = "https://nestingbackend.onrender.com/api/contact";
 
 const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property, onNavigateBack, favorites, onToggleFavorite, onViewSimilar }) => {
   const [mainImage, setMainImage] = useState(property.images[0]);

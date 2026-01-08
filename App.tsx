@@ -21,6 +21,7 @@ const App: React.FC = () => {
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [showAdminLogin, setShowAdminLogin] = useState(false); 
+  
 
 
   const transformProperty = (p: any) => ({
@@ -42,7 +43,7 @@ const App: React.FC = () => {
 
 
   useEffect(() => {
-    fetch("https://backend-nestinggloabl.onrender.com/api/properties")
+    fetch("https://nestingbackend.onrender.com/api/properties")
     .then(res => res.json()) 
     .then(data => setAllProperties(data.properties.map(transformProperty)))
     .catch(err => console.log("Fetch error:", err));
